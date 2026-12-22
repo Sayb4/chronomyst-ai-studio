@@ -1,0 +1,58 @@
+{
+  "id": "demo-library-alexandria",
+  "name": "The Lost Library of Alexandria",
+  "durationSec": 61.92,
+  "targetDurationSec": 60,
+  "speed": 1.3,
+  "voice": "bm_george",
+  "engine": "builtin",
+  "scenes": [
+    {
+      "title": "The Lost Library of Alexandria",
+      "template": "title",
+      "durationSec": 7.15
+    },
+    {
+      "title": "A City Built for Knowledge",
+      "template": "narrative",
+      "durationSec": 10.98
+    },
+    {
+      "title": "A Hub of Ancient Learning",
+      "template": "map",
+      "durationSec": 9.22
+    },
+    {
+      "title": "Hypatia of Alexandria",
+      "template": "character",
+      "durationSec": 7
+    },
+    {
+      "title": "No Catalogue. No Scroll.",
+      "template": "evidence",
+      "durationSec": 9.62
+    },
+    {
+      "title": "How Did It End?",
+      "template": "quote",
+      "durationSec": 10.23
+    },
+    {
+      "title": "History Has Secrets.",
+      "template": "finale",
+      "durationSec": 7.72
+    }
+  ],
+  "audio": {
+    "narration": 7,
+    "scenes": 7,
+    "subtitles": 24,
+    "subtitleMethod": "timed-script",
+    "musicSec": 61.92,
+    "wordTimings": 0
+  },
+  "warnings": [
+    "Whisper alignment failed (Command failed: /workspace/chats/7058c817e09ee3e0a28db95b/.venv/bin/python /workspace/chats/7058c817e09ee3e0a28db95b/tools/whisper_transcribe.py /workspace/chats/7058c817e09ee3e0a28db95b/data/projects/demo-library-alexandria/audio/narration_full.wav tiny\n). Subtitles are synchronized to scene narration timing instead."
+  ],
+  "builtAt": "2026-12-22T09:22:41.851Z"
+}

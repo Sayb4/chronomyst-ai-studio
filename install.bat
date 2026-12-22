@@ -1,4 +1,4 @@
 @echo off
-call npm install
-if %errorlevel% neq 0 exit /b %errorlevel%
-echo Installation complete.
+echo Installing ChronoMyst AI Studio...
+npm install
+npm run build

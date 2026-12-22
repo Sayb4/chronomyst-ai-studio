@@ -273,11 +273,11 @@ export const TimelineScene: React.FC<TemplateProps> = (props) => {
               const p = stagger(clampNum((localSec - 0.4) / 1.6, 0, 1), i, n, 0.85, 0.8);
               return (
                 <div key={i} style={{ position: 'relative', flex: 1, height: '100%' }}>
-                  <div className="film-display" style={{ position: 'absolute', left: '50%', bottom: 'calc(56% + 20px)', transform: `translateX(-50%) translateY(${tween(p, -18, 0, 'power3.out')}px)', opacity: p, fontSize: n > 4 ? 32 : 40, fontWeight: 600, color: GOLD_LIGHT, textShadow: '0 2px 14px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>
+                  <div className="film-display" style={{ position: 'absolute', left: '50%', bottom: 'calc(56% + 20px)', transform: `translateX(-50%) translateY(${tween(p, -18, 0, 'power3.out')}px)`, opacity: p, fontSize: n > 4 ? 32 : 40, fontWeight: 600, color: GOLD_LIGHT, textShadow: '0 2px 14px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>
                     {it.year}
                   </div>
                   <div style={{ position: 'absolute', left: '50%', top: '44%', width: 24, height: 24, marginLeft: -12, marginTop: -12, borderRadius: '50%', background: '#0b1626', border: `4px solid ${accent}`, boxShadow: `0 0 18px ${rgba(accent, 0.65)}`, opacity: p, transform: `scale(${tween(p, 0.4, 1, 'back.out(2)')})` }} />
-                  <div className="film-serif film-text-shadow" style={{ position: 'absolute', left: '50%', top: 'calc(44% + 26px)', width: '88%', transform: `translateX(-50%) translateY(${tween(p, 16, 0, 'power3.out')}px)', opacity: p, textAlign: 'center', fontSize: n > 4 ? 25 : 28, lineHeight: 1.24, color: '#efe3cb', fontWeight: 500 }}>
+                  <div className="film-serif film-text-shadow" style={{ position: 'absolute', left: '50%', top: 'calc(44% + 26px)', width: '88%', transform: `translateX(-50%) translateY(${tween(p, 16, 0, 'power3.out')}px)`, opacity: p, textAlign: 'center', fontSize: n > 4 ? 25 : 28, lineHeight: 1.24, color: '#efe3cb', fontWeight: 500 }}>
                     {it.label}
                   </div>
                 </div>

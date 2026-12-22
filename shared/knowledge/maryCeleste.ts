@@ -1,1 +1,106 @@
-export const MARY_CELSTE_ENTRY = { id: 'maryCeleste', title: 'The Mystery of the Mary Celeste', content: 'A maritime mystery...', category: 'mystery' };
+import type { KnowledgeEntry } from './types';
+
+export const MARY_CELESTE: KnowledgeEntry = {
+  id: 'mary-celeste',
+  title: 'The Mystery of the Mary Celeste',
+  aliases: ['mary celeste', 'mary celeste ghost ship', 'ghost ship', 'dei gratia', 'brigantine mary celeste'],
+  subtitle: 'Ten people vanished from a sound ship in the middle of the Atlantic',
+  era: 'North Atlantic · November–December 1872',
+  region: 'north-atlantic',
+  logline: 'The Mary Celeste was found adrift and abandoned in 1872. Her cargo, food and supplies were largely intact, but every person aboard had vanished.',
+  accent: '#c99a49',
+  musicMood: 'somber',
+  environment: 'sea',
+  timeOfDay: 'dusk',
+  map: {
+    region: 'north-atlantic',
+    title: 'The last voyage of the Mary Celeste, 1872',
+    showGraticule: true,
+    markers: [
+      { id: 'newyork', label: 'New York', lat: 40.71, lng: -74.0, kind: 'origin', note: 'Sailed 7 November 1872' },
+      { id: 'azores', label: 'Azores', lat: 37.74, lng: -25.68, kind: 'event', note: 'Found adrift 5 December 1872' },
+      { id: 'gibraltar', label: 'Gibraltar', lat: 36.14, lng: -5.35, kind: 'clue', note: 'Vice-admiralty court held inquiry' },
+      { id: 'genoa', label: 'Genoa', lat: 44.41, lng: 8.93, kind: 'destination', note: 'Intended port of arrival' },
+    ],
+    routes: [
+      {
+        label: 'Intended voyage',
+        points: [
+          [40.71, -74.0],
+          [39.6, -60.0],
+          [37.74, -25.68],
+          [36.14, -5.35],
+          [38.6, 0.8],
+          [43.2, 8.0],
+          [44.41, 8.93],
+        ],
+      },
+    ],
+  },
+  sources: [
+    { id: 'src_mc_brit', title: 'Mary Celeste', publisher: 'Encyclopaedia Britannica', url: 'https://www.britannica.com/topic/Mary-Celeste', type: 'encyclopedia', note: 'Overview of the ship, the discovery and the inquiries.' },
+    { id: 'src_mc_wiki', title: 'Mary Celeste', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mary_Celeste', type: 'encyclopedia', note: 'Detailed summary of the voyage and theories (tertiary source).' },
+    { id: 'src_mc_history', title: 'Mary Celeste', publisher: 'HISTORY', url: 'https://www.history.com/topics/19th-century/mary-celeste', type: 'web', note: 'Popular historical overview.' },
+  ],
+  facts: [
+    { id: 'f_mc_origin', text: 'The Mary Celeste was a Canadian-built merchant brigantine that left New York on 7 November 1872, bound for Genoa with a cargo of industrial alcohol.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    { id: 'f_mc_found', text: 'On 5 December 1872, the Dei Gratia found the Mary Celeste abandoned between the Azores and Portugal.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    { id: 'f_mc_people', text: 'Aboard were Captain Benjamin Briggs, his wife Sarah, their daughter Sophia, and seven crew members.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    { id: 'f_mc_condition', text: 'The ship was sound and her cargo and food stores were largely intact. The single lifeboat was missing.', sourceIds: ['src_mc_brit', 'src_mc_history'] },
+    { id: 'f_mc_alcohol', text: 'Nine of the 1,701 barrels of alcohol were later found empty; some accounts suggest the cargo had leaked.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    { id: 'f_mc_log', text: 'The last log entry was dated 25 November 1872 and placed the ship near the Azores.', sourceIds: ['src_mc_wiki', 'src_mc_brit'] },
+    { id: 'f_mc_inquiry', text: 'A Gibraltar vice-admiralty inquiry in 1872–73 found no evidence of foul play, though it criticised the salvage payment.', sourceIds: ['src_mc_wiki', 'src_mc_brit'] },
+    { id: 'f_mc_spain', text: 'A Spanish naval court later suspected the Dei Gratia crew, but the court did not establish guilt and no charges followed.', sourceIds: ['src_mc_wiki'] },
+    { id: 'f_mc_theories', text: 'Theories include piracy, mutiny, waterspouts, alcohol vapour, and insurance fraud. None accounts for every detail.', sourceIds: ['src_mc_history', 'src_mc_wiki'] },
+  ],
+  beats: [
+    {
+      key: 'title', template: 'title', chapter: 'PROLOGUE', title: 'The Mystery of the Mary Celeste', kicker: 'NORTH ATLANTIC · DECEMBER 1872',
+      narration: 'North Atlantic, December 1872. A merchant ship sails with no one at the helm. Her crew has vanished.',
+      onScreenText: 'A ChronoMyst Investigation', environment: 'sea', timeOfDay: 'dusk', camera: 'push-in', particles: 'mist', fog: 0.5,
+      weather: 'wind', symbol: 'compass', characterIds: [], sfx: 'boom', transition: 'fade',
+      check: { claim: 'The Mary Celeste was found sailing with no one aboard in December 1872.', verdict: 'supported', explanation: 'The Dei Gratia found the Mary Celeste abandoned on 5 December 1872.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    },
+    {
+      key: 'narrative', template: 'narrative', chapter: 'CHAPTER I', title: 'A Sound Ship, Empty Decks', kicker: 'THE DISCOVERY',
+      narration: 'The Canadian brigantine Dei Gratia found the Mary Celeste drifting between the Azores and Portugal. The ship was seaworthy. The cargo was largely intact. But the captain, his family, and all seven crew were gone.',
+      environment: 'sea', timeOfDay: 'dawn', camera: 'pan-right', particles: 'mist', fog: 0.35, weather: 'wind', symbol: 'compass',
+      characterIds: ['char_briggs'], characterPose: 'stand', expression: 'worried', characterX: 0.74, preferredSide: 'left', sfx: 'whoosh', transition: 'fade',
+      check: { claim: 'The Mary Celeste was found abandoned in seaworthy condition with her cargo largely intact.', verdict: 'supported', explanation: 'Contemporary accounts describe a sound ship with cargo and supplies largely untouched.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    },
+    {
+      key: 'map', template: 'map', chapter: 'CHAPTER II', title: 'A Voyage That Never Ended', kicker: 'THE LAST PASSAGE',
+      narration: 'She had left New York on November seventh, bound for Genoa. Her last log entry placed her near the Azores on November twenty-fifth.',
+      environment: 'sea', timeOfDay: 'dusk', camera: 'push-in', particles: 'mist', fog: 0.15, symbol: 'compass', characterIds: [], preferredSide: 'center', sfx: 'shimmer', transition: 'fade',
+      check: { claim: 'The Mary Celeste left New York on 7 November 1872 for Genoa, and her last log entry was dated 25 November near the Azores.', verdict: 'supported', explanation: 'The departure date, destination and final log entry are recorded in the voyage documentation.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    },
+    {
+      key: 'evidence', template: 'evidence', chapter: 'CHAPTER III', title: 'Clues on Deck', kicker: 'WHAT WAS LEFT BEHIND',
+      narration: 'A lifeboat was missing. The hull was sound. About nine barrels of alcohol had leaked. The captain’s sextant and chronometer were gone, along with the ship’s papers.',
+      onScreenText: 'One lifeboat missing. Nine barrels empty.', environment: 'sea', timeOfDay: 'day', camera: 'push-in', particles: 'mist', fog: 0.2, weather: 'wind', symbol: 'compass',
+      characterIds: [], sourceLabel: 'Britannica · HISTORY', sfx: 'page', transition: 'fade',
+      check: { claim: 'The Mary Celeste’s lifeboat, sextant, chronometer and ship’s papers were missing, and about nine barrels of alcohol were empty.', verdict: 'supported', explanation: 'These details come from accounts of the ship’s condition when found, though the number of empty barrels varies between sources.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    },
+    {
+      key: 'character', template: 'character', chapter: 'CHAPTER IV', title: 'Capt. Benjamin Briggs', kicker: 'MASTER OF THE MARY CELESTE · 1872',
+      narration: 'Captain Benjamin Briggs was an experienced master. His wife Sarah and their seven-year-old daughter Sophia were aboard. No trace of them was ever found.',
+      onScreenText: 'EXPERIENCED MASTER · WIFE AND DAUGHTER ABOARD', environment: 'sea', timeOfDay: 'dusk', camera: 'push-in', particles: 'mist', fog: 0.2, weather: 'wind',
+      characterIds: ['char_briggs'], characterPose: 'stand', expression: 'stern', characterX: 0.7, preferredSide: 'left', sfx: 'chime', transition: 'fade',
+      check: { claim: 'Captain Benjamin Briggs, his wife Sarah and their daughter Sophia were aboard the Mary Celeste and were never found.', verdict: 'supported', explanation: 'Briggs, his family and the crew disappeared without trace.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    },
+    {
+      key: 'theories', template: 'narrative', chapter: 'CHAPTER V', title: 'The Theories', kicker: 'SEVEN CREW · ONE EMPTY SHIP',
+      narration: 'Piracy, mutiny, waterspouts, alcohol fumes, and insurance fraud have all been proposed. None explains every detail. An inquiry found no evidence of foul play, but the mystery remained.',
+      environment: 'catacomb', timeOfDay: 'night', camera: 'crane-up', particles: 'dust', fog: 0.3, symbol: 'letter',
+      characterIds: [], preferredSide: 'left', sfx: 'pulse', transition: 'fade',
+      check: { claim: 'No single theory explains every detail of the Mary Celeste’s abandonment, and the 1872–73 inquiry found no evidence of foul play.', verdict: 'supported', explanation: 'Historians and contemporaneous courts failed to establish a cause; theories remain speculative.', sourceIds: ['src_mc_wiki', 'src_mc_brit'] },
+    },
+    {
+      key: 'finale', template: 'finale', chapter: 'EPILOGUE', title: 'History Has Secrets.', kicker: 'CHRONOMYST',
+      narration: 'Ten people vanished from a sound ship in open water. The Mary Celeste still asks what can make a crew abandon hope.',
+      onScreenText: 'We uncover them.', environment: 'sea', timeOfDay: 'night', camera: 'pull-out', particles: 'stars', fog: 0.35, weather: 'clear', symbol: 'compass',
+      characterIds: ['char_briggs'], characterPose: 'stand', expression: 'sorrowful', characterX: 0.75, preferredSide: 'left', sfx: 'chime', transition: 'dip-to-black',
+      check: { claim: 'The fate of the Mary Celeste’s crew remains unexplained.', verdict: 'supported', explanation: 'No trace of the ten people aboard was ever found; the case remains unsolved.', sourceIds: ['src_mc_brit', 'src_mc_wiki'] },
+    },
+  ],
+};

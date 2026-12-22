@@ -60,15 +60,15 @@ export const ROANOKE: KnowledgeEntry = {
     },
     {
       key: 'settlement', template: 'narrative', chapter: 'CHAPTER I', title: 'A Colony on the Edge', kicker: 'THE ARRIVAL · 1587',
-      narration: n: 'In 1587, about one hundred and fifteen English settlers arrived on Roanoke Island. John White was their governor. Weeks later, he sailed back to England for supplies.',
+      narration: 'In 1587, about one hundred and fifteen English settlers arrived on Roanoke Island. John White was their governor. Weeks later, he sailed back to England for supplies.',
       environment: 'forest', timeOfDay: 'day', camera: 'pan-right', particles: 'mist', fog: 0.2, characterIds: ['char_white'], characterPose: 'point', expression: 'stern', characterX: 0.72, preferredSide: 'left', sfx: 'whoosh', transition: 'fade',
       check: { claim: 'About 115 English settlers landed on Roanoke Island in 1587 under Governor John White.', verdict: 'supported', explanation: 'The 1587 expedition established a colony of roughly 115 people with White as governor.', sourceIds: ['src_roa_brit', 'src_roa_wiki'] },
     },
     {
       key: 'virginia', template: 'character', chapter: 'CHAPTER II', title: 'John White', kicker: 'GOVERNOR –ARTIST – 1587–1590',
       narration: 'On August eighteenth, 1587, John White’s granddaughter Virginia Dare was born. She was the first English child born in the Americas. White would never see her again.',
-      onScreenText: 'GRANDFATHER OF VIRGINIA DARE, THE FIRST ENGLISH CHILD BORN IN THE AMERICAS', environment: 'forest', timeOfDay: 'dusk', camera: 'push-in', particles: 'mist', fog: 0.2, characterIds: ['char_white'], characterPose: 'think', expression: 'sorrowful', characterX: 0.7, [preferredSide: 'left', sfx: 'chime', transition: 'fade',
-      check: { claim: 'Virginia Dare, John White¡s' granddaughter, was born on Roanoke Island on 18 August 1587.', verdict: 'supported', explanation: 'Virginia Dare is recorded as the first English child born in the Americas; White never saw her again after leaving for England.', sourceIds: ['src_roa_wiki', 'src_roa_nps'] },
+      onScreenText: 'GRANDFATHER OF VIRGINIA DARE, THE FIRST ENGLISH CHILD BORN IN THE AMERICAS', environment: 'forest', timeOfDay: 'dusk', camera: 'push-in', particles: 'mist', fog: 0.2, characterIds: ['char_white'], characterPose: 'think', expression: 'sorrowful', characterX: 0.7, preferredSide: 'left', sfx: 'chime', transition: 'fade',
+      check: { claim: 'Virginia Dare, John White’s granddaughter, was born on Roanoke Island on 18 August 1587.', verdict: 'supported', explanation: 'Virginia Dare is recorded as the first English child born in the Americas; White never saw her again after leaving for England.', sourceIds: ['src_roa_wiki', 'src_roa_nps'] },
     },
     {
        key: 'map', template: 'map', chapter: 'CHAPTER III', title: 'The Return', kicker: 'THREE YEARS LATER',

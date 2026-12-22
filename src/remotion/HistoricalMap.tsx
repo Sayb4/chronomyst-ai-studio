@@ -167,7 +167,7 @@ export const HistoricalMap: React.FC<HistoricalMapProps> = ({ config, progress, 
                     <circle cx={tip[0]} cy={tip[1]} r={active ? 18 + Math.sin(time * 5 + i) * 4 : 14} fill={rgba(color, 0.2)} />
                     <circle cx={tip[0]} cy={tip[1]} r={7} fill="#fff1c8" stroke={color} strokeWidth={3} />
                   </g>
-                )
+                )}
               </g>
             );
           } catch(e) {

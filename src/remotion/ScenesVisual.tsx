@@ -458,7 +458,7 @@ export const CharacterScene: React.FC<TemplateProps> = (props) => {
               {chipText}
             </div>
           </div>
-        )
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,58 @@
+/* ChronoMyst film styles. Fonts are bundled locally through @fontsource (SIL OFL). */
+.film-root {
+  color: #f3e8d2;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.film-display {
+  font-family: 'Cinzel', 'Times New Roman', Georgia, serif;
+  letter-spacing: 0.012em;
+}
+.film-serif {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+.film-sans {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+.film-title-shadow {
+  text-shadow: 0 3px 0 rgba(2, 6, 13, 0.55), 0 10px 34px rgba(0, 0, 0, 0.72);
+}
+.film-text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+}
+.film-grain {
+  background-image:
+    repeating-radial-gradient(circle at 22% 34%, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    repeating-radial-gradient(circle at 71% 62%, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 4px);
+  background-size: 260px 260px, 340px 340px;
+  mix-blend-mode: overlay;
+  opacity: 0.42;
+}
+.film-vignette-frame {
+  box-shadow: inset 0 0 0 1px rgba(214, 166, 74, 0.16), inset 0 0 140px rgba(2, 6, 12, 0.55);
+}
+.film-card {
+  background: linear-gradient(160deg, rgba(8, 16, 30, 0.86) 0%, rgba(5, 11, 22, 0.76) 100%);
+  border: 1px solid rgba(214, 166, 74, 0.3);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.film-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(214, 166, 74, 0.45);
+  background: rgba(6, 13, 25, 0.72);
+  color: #e9cf95;
+  border-radius: 999px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.film-progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6a64a;
+  box-shadow: 0 0 14px rgba(214, 166, 74, 0.8);
+}

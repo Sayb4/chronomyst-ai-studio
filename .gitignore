@@ -1,22 +1,7 @@
 node_modules/
-dist/
 .venv/
-tools/models/
-tools/__pycache__/
-data/projects/*
-!data/projects/demo-library-alexandria/
-data/projects/demo-library-alexandria/renders/*.tmp*
-data/batch/
-data/settings.json
-.data/
-.remotion-bundle/
-*.log
-.DS_Store
-Thumbs.db
-
-# Local Linux Chromium runtime libraries (optional, machine-specific)
-.runtime-libs/
+dist/
 data/logs/
 .env
 .env.local
-.env.production
+*.log

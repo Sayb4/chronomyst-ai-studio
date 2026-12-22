@@ -1,20 +1,31 @@
-import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { ROOT, DATA_DIR } from './config';
 
-export interface HealthStatus {
-  ffmpeg: boolean;
-  kokoro: boolean;
-  whisper: boolean;
-  ollama: boolean;
+export function gatherHealth(force = false): any {
+  const ffmpeg = { name: 'ffmpeg', available: false, detail: 'not checked', url: undefined, models: undefined };
+  try {
+    const bin = 'ffmpeg';
+    const out = execFileSync(bin, ['-version'], { encoding: 'utf8', timeout: 5000 });
+    ffmpeg.available = true;
+    ffmpeg.detail = out.split('\n')[0];
+  } catch {
+    ffmpeg.available = false;
+    ffmpeg.detail = 'ffmpeg not found on PATH';
+  }
+  return {
+    app: 'ChronoMyst AI Studio',
+    version: '1.0.0',
+    time: new Date().toISOString(),
+    platform: process.platform,
+    ffmpeg,
+    ollama: { name: 'ollama', available: false, detail: 'not checked' },
+    kokoro: { name: 'kokoro', available: false, detail: 'not checked' },
+    whisper: { name: 'whisper', available: false, detail: 'not checked' },
+    browser: { name: 'browser', available: false, detail: 'not checked' },
+    settings: {},
+  };
 }
 
-export function checkHealth(): HealthStatus {
-  let ffmpeg = false;
-  let kokoro = false;
-  let whisper = false;
-  let ollama = false;
-  try { execSync('ffmpeg -version', { stdio: 'pipe' }); ffmpeg = true; } catch {}
-  try { execSync('curl -s http://localhost:8880/health', { stdio: 'pipe' }); kokoro = true; } catch {}
-  try { execSync('whisper --version', { stdio: 'pipe' }); whisper = true; } catch {}
-  try { execSync('curl -s http://localhost:11434/api/tags', { stdio: 'pipe' }); ollama = true; } catch {}
-  return { ffmpeg, kokoro, whisper, ollama };
-}
+export function clearHealthCache(): void {}
